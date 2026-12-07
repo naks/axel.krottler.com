@@ -13,12 +13,15 @@ export async function getArchived(): Promise<Post[]> {
   return (await getCollection('posts', (p) => p.data.archived)).sort(byDateDesc);
 }
 
-/** Path parts for /YYYY/MM/slug/, using the post's local date. */
+// Post dates are Stockholm wall-clock times without an offset, which Astro reads as UTC.
+// Always read them back with UTC getters so the build machine's time zone never matters.
+
+/** Path parts for /YYYY/MM/slug/. */
 export function pathParts(post: Post) {
   const d = post.data.date;
   return {
-    year: String(d.getFullYear()),
-    month: String(d.getMonth() + 1).padStart(2, '0'),
+    year: String(d.getUTCFullYear()),
+    month: String(d.getUTCMonth() + 1).padStart(2, '0'),
     slug: post.data.wpSlug,
   };
 }
@@ -28,6 +31,8 @@ export function hrefFor(post: Post): string {
   return url(`/${year}/${month}/${slug}/`);
 }
 
+export const yearOf = (post: Post) => post.data.date.getUTCFullYear();
+
 export function formatDate(d: Date): string {
-  return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+  return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 }

@@ -6,4 +6,5 @@ lang: en
 wpSlug: "its-my-birthday"
 oldUrl: "https://krottler.com/axel/2011/05/its-my-birthday/"
 ---
+[Video](https://www.youtube.com/watch?v=cZv6TBpkdIo) (YouTube)
 

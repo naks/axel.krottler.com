@@ -31,3 +31,18 @@ test('main post shows meta line and optimised images', () => {
   assert.match(html, /2 January 2025 · 4 min read/);
   assert.match(html, /<img[^>]+src="\/axel\.krottler\.com\/_astro\/[^"]+\.webp"/);
 });
+
+test('every post is built at its old WordPress path', async () => {
+  const { readdirSync } = await import('node:fs');
+  const dir = new URL('../src/content/posts/', import.meta.url).pathname;
+  for (const f of readdirSync(dir)) {
+    const old = readFileSync(dir + f, 'utf8').match(/^oldUrl:\s*"([^"]+)"/m)?.[1];
+    if (!old) continue;
+    const path = new URL(old).pathname.replace(/^\/axel\//, '');
+    assert.ok(exists(`${path}index.html`), path);
+  }
+});
+
+test('archive paragraphs after images are not captions', () => {
+  assert.match(read('2014/02/telegram-whatsapp/index.html'), /class="prose archived/);
+});

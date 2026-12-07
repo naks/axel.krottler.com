@@ -1,10 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
 import PostList from '../components/PostList.astro';
-import { getArchived } from '../lib/posts';
+import { getArchived, yearOf } from '../lib/posts';
 
 const posts = await getArchived();
-const years = [...new Set(posts.map((p) => p.data.date.getFullYear()))];
+const years = [...new Set(posts.map(yearOf))];
 ---
 <Base title="Archive" description="Older posts from 2010 to 2017.">
   <div class="archive">
@@ -15,7 +15,7 @@ const years = [...new Set(posts.map((p) => p.data.date.getFullYear()))];
     {years.map((year) => (
       <section aria-labelledby={`y${year}`}>
         <h2 id={`y${year}`}>{year}</h2>
-        <PostList compact posts={posts.filter((p) => p.data.date.getFullYear() === year)} />
+        <PostList compact posts={posts.filter((p) => yearOf(p) === year)} />
       </section>
     ))}
   </div>

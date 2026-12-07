@@ -6,4 +6,5 @@ lang: sv
 wpSlug: "berattelsen-om-keep-calm-and-carry-on"
 oldUrl: "https://krottler.com/axel/2013/05/berattelsen-om-keep-calm-and-carry-on/"
 ---
+[The Story of Keep Calm and Carry On](https://www.youtube.com/watch?v=FrHkKXFRbCI) (YouTube)
 

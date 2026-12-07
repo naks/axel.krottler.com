@@ -12,4 +12,5 @@ export default defineConfig({
   base,
   trailingSlash: 'always',
   integrations: [sitemap()],
+  image: { layout: 'constrained' },
 });

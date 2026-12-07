@@ -6,4 +6,5 @@ lang: sv
 wpSlug: "steve-ballmer-kanslofulla-hejda-till-microsoft"
 oldUrl: "https://krottler.com/axel/2013/09/steve-ballmer-kanslofulla-hejda-till-microsoft/"
 ---
+[Ballmer thanks Microsoft Employees in farewell address](https://www.youtube.com/watch?v=xqmj-9XlDzY) (YouTube)
 

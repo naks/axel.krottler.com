@@ -1,6 +1,6 @@
 ---
 import Base from './Base.astro';
-import { formatDate, hrefFor, type Post } from '../lib/posts';
+import { formatDate, hrefFor, yearOf, type Post } from '../lib/posts';
 import { readingTime } from '../lib/reading-time.mjs';
 import { url } from '../lib/url';
 
@@ -9,12 +9,12 @@ const { post, older } = Astro.props;
 const { title, date, summary, archived, lang } = post.data;
 const minutes = readingTime(post.body ?? '');
 ---
-<Base title={title} description={summary} lang={lang} current="writing">
+<Base title={title} description={summary} lang={lang}>
   <article class="post">
-    {archived && <p class="archive-note">From the archive, written in {date.getFullYear()}.</p>}
+    {archived && <p class="archive-note">From the archive, written in {yearOf(post)}.</p>}
     <p class="meta">{formatDate(date)} · {minutes} min read</p>
     <h1>{title}</h1>
-    <div class="prose"><slot /></div>
+    <div class:list={['prose', { archived }]}><slot /></div>
   </article>
   <nav class="post-nav" aria-label="More posts">
     {older ? (
@@ -48,7 +48,7 @@ const minutes = readingTime(post.body ?? '');
   .prose :global(blockquote) { margin: 16px 0; padding: 24px 0; border-top: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline); font-family: var(--font-display); font-style: italic; font-size: 26px; line-height: 36px; }
   .prose :global(blockquote p) { margin: 0; }
   .prose :global(img) { display: block; margin: 8px 0; }
-  .prose :global(p:has(> img) + p) { margin-top: -16px; font-size: 14px; line-height: 20px; color: var(--muted); }
+  .prose:not(.archived) :global(p:has(> img) + p) { margin-top: -16px; font-size: 14px; line-height: 20px; color: var(--muted); }
   .prose :global(code) { font-size: 15px; background: var(--paper-raised); padding: 2px 6px; }
   .prose :global(pre) { background: var(--paper-raised); padding: 16px; overflow-x: auto; }
   .prose :global(pre code) { padding: 0; }

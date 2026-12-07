@@ -6,4 +6,5 @@ lang: sv
 wpSlug: "daft-punks-nya-platta-random-access-memories-finns-nu-pa-spotify"
 oldUrl: "https://krottler.com/axel/2013/05/daft-punks-nya-platta-random-access-memories-finns-nu-pa-spotify/"
 ---
+[Listen](https://open.spotify.com/album/4m2880jivSbbyEGAKfITCa) (Spotify)
 

@@ -16,6 +16,7 @@ const {
   current,
 } = Astro.props;
 const fullTitle = title ? `${title} · Axel Krottler` : 'Axel Krottler';
+const is404 = Astro.url.pathname.replace(/\/$/, '').endsWith('/404');
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 <!doctype html>
@@ -25,7 +26,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {is404 ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     <link rel="icon" href={url('/favicon.svg')} type="image/svg+xml" />
     <link rel="alternate" type="application/rss+xml" title="Axel Krottler" href={url('/rss.xml')} />
     <link rel="sitemap" href={url('/sitemap-index.xml')} />

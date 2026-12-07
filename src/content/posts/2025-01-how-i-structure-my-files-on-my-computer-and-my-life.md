@@ -16,11 +16,9 @@ The PARA method was developed by Tiago Forte and stands for Projects, Areas, Res
 * **Resources**: Useful materials that aren’t time-bound.
 * **Archive**: Everything inactive—past projects, old areas, or materials you want to keep but don’t need regularly.
 
-Here’s how I apply the PARA method:
-===================================
+## Here’s how I apply the PARA method:
 
-Setting up the PARA folder structure
-------------------------------------
+### Setting up the PARA folder structure
 
 I use Google Drive for all my personal files, which integrates seamlessly with tools I already rely on, like Google Calendar, Gmail, and Google Photos.
 
@@ -37,8 +35,7 @@ My root folder contains four subfolders named simply:
 
 To keep things visually sorted, I prefix these folder names with numbers.
 
-Organizing Projects
--------------------
+### Organizing Projects
 
 In the Projects folder, each project is named with the date I started it (in YYYY-MM-DD format) followed by a short, descriptive title. For example:
 
@@ -46,8 +43,7 @@ In the Projects folder, each project is named with the date I started it (in YYY
 
 This project, started on November 22, 2024, involves moving our old home phone number to Twilio to reduce costs and allow for custom programming (e.g., directing calls to specific family members with different keypresses). Since every project has a clear goal and an end date, this system ensures my active work stays manageable.
 
-Organizing Areas
-----------------
+### Organizing Areas
 
 The Areas folder contains life domains that are ongoing and don’t have an endpoint. My current folders include:
 
@@ -58,8 +54,7 @@ The Areas folder contains life domains that are ongoing and don’t have an endp
 
 For example, “Health” includes medical records while “Career” houses work-related files like resumes or certifications.
 
-Organizing Resources
---------------------
+### Organizing Resources
 
 The Resources folder holds reference materials and files that don’t belong to a specific project or area but are useful to keep. This might include:
 
@@ -71,23 +66,20 @@ The Resources folder holds reference materials and files that don’t belong to 
 
 These files don’t require constant attention but are easy to access when needed.
 
-Archiving
----------
+### Archiving
 
 The Archive is where everything inactive goes. For instance, completed projects or closed areas. I like to add a date to folder names here, too, for a basic sense of order (e.g., 2024-10-28 – [Now page 2024](https://krottler.com/axel/now/)).
 
 While I don’t spend much time organizing this folder, the search function in Google Drive makes it easy to locate anything when needed.
 
-Extending PARA beyond files
-===========================
+## Extending PARA beyond files
 
 I’ve found the PARA method works well in other areas of life too:
 
 * **Notion**: I use Google Keep or Apple Notes for my quick notes but move them to Notion when they become more complex. I use the PARA method in Notion as well to keep all my notes organized. I have a page where I track all my active projects. I limit myself to three active projects at a time, with others queued in a “Not started” or “Waiting” section.
 * **Browser Bookmarks**: I’ve started experimenting with PARA here to reduce clutter and make web browsing more productive.
 
-How to get started with the PARA method
-=======================================
+## How to get started with the PARA method
 
 Adopting the PARA framework doesn’t have to be overwhelming. Here’s how I suggest you get started:
 
@@ -105,7 +97,6 @@ Adopting the PARA framework doesn’t have to be overwhelming. Here’s how I su
    Go through your current or frequently accessed files and place them in the appropriate Projects, Areas, or Resources folders. Don’t overthink it—your goal is functionality, not perfection.
 5. **Maintain the system**Moving forward, make it a habit to store files in their proper locations. Regularly review and move completed items to the Archive to keep your workspace uncluttered.
 
-Final thoughts
-==============
+## Final thoughts
 
 Keeping your digital workspace tidy has a huge impact on productivity and mental clarity. With PARA, my files, notes, and even bookmarks stay organized, helping me focus on what truly matters.

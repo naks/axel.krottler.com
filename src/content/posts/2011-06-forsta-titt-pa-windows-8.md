@@ -7,3 +7,4 @@ wpSlug: "forsta-titt-pa-windows-8"
 oldUrl: "https://krottler.com/axel/2011/06/forsta-titt-pa-windows-8/"
 ---
 
+*Inlägget bestod av en inbäddad video som inte längre finns kvar.*

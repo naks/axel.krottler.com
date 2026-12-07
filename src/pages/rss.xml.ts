@@ -7,7 +7,7 @@ export async function GET(context: APIContext) {
   return rss({
     title: 'Axel Krottler',
     description: 'How I think about work, structure and getting things done.',
-    site: context.site!,
+    site: new URL(import.meta.env.BASE_URL, context.site).href,
     items: posts.map((post) => ({
       title: post.data.title,
       pubDate: post.data.date,

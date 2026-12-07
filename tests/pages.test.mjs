@@ -10,6 +10,7 @@ test('rss has the 4 main posts with absolute review URLs', () => {
   const xml = read('rss.xml');
   const items = xml.match(/<item>/g) ?? [];
   assert.equal(items.length, 4);
+  assert.ok(xml.includes(`<link>https://naks.se${BASE}/</link>`));
   assert.ok(xml.includes(`https://naks.se${BASE}/2025/01/how-i-structure-my-files-on-my-computer-and-my-life/`));
 });
 

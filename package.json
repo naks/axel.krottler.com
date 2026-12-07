@@ -7,10 +7,10 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "TZ=UTC astro build",
     "preview": "astro preview",
     "import-wp": "node scripts/import-wp.mjs",
-    "test": "ASTRO_BASE=/axel.krottler.com astro build --silent && node --test 'tests/*.test.mjs'",
+    "test": "TZ=UTC ASTRO_BASE=/axel.krottler.com astro build --silent && node --test 'tests/*.test.mjs'",
     "test:unit": "node --test tests/wp.test.mjs tests/redirects.test.mjs"
   },
   "dependencies": {

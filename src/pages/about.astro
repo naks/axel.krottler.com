@@ -1,4 +1,13 @@
 ---
 import Base from '../layouts/Base.astro';
+import { url } from '../lib/url';
 ---
-<Base current="about" title="About"><p>About.</p></Base>
+<Base current="about" title="About" description="About Axel Krottler.">
+  <article class="page-text">
+    <h1>About</h1>
+    <p class="lead">Hej, I'm Axel Krottler. I was born in 1994 in Stockholm and grew up in Nacka with my dad, mom, sister and brother.</p>
+    <p>By day I work with global marketing campaigns. The rest of the time I tinker with how work and life can be organised, and this is where I write down what I figure out.</p>
+    <p>You can read more about my professional career on <a href="https://www.linkedin.com/in/krottler/">LinkedIn</a>, see what I'm <a href={url('/now/')}>doing now</a>, or read my <a href={url('/')}>writing</a>.</p>
+    <p>If you want to get in touch, email me at <a href="mailto:axel@krottler.com">axel@krottler.com</a>.</p>
+  </article>
+</Base>

@@ -1,4 +1,18 @@
 ---
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
+import nowImage from '../assets/pages/now.webp';
 ---
-<Base current="now" title="Now"><p>Now.</p></Base>
+<Base current="now" title="Now" description="What Axel Krottler is doing now.">
+  <article class="page-text">
+    <p class="meta">Updated 27 September 2026, from Stockholm</p>
+    <h1>What I'm doing now</h1>
+    <p class="lead">AI is taking up a lot of my attention these days. I'm using it at work and on my own projects, mostly learning by tinkering. What keeps me interested is how much more I can make and do myself. At work, I'm exploring that through strategy, storytelling, and campaigns.</p>
+    <p>At home, I've been building a personal system with AI to bring together what I'm working on, what I'm learning, and where I want to go. The aim is to have less to keep in my head and be more intentional about how I spend my time. It's still taking shape, and I'm enjoying figuring it out. I look forward to sharing more when it's a little further along.</p>
+    <p>Erika and I are also planning a longer trip to Mexico with her family around Christmas and New Year. There's plenty left to sort out, and the planning takes time, but having the trip to look forward to is probably the best part.</p>
+    <p>Otherwise, I'm running, spending time with friends and family, and trying to leave some time unfilled. I'm quite good at finding things to do. I'd like to get a little better at doing nothing sometimes, too. There's a lot to be excited about right now, and I want to leave enough room to enjoy it.</p>
+    <p>Until next time.</p>
+    <Image src={nowImage} alt="Illustration of a man in a hat and coat walking along a path through fields of orange flowers towards the hills" widths={[680, 1024]} sizes="(max-width: 728px) 100vw, 680px" />
+    <p><a href="https://nownownow.com/about">What is a now page?</a></p>
+  </article>
+</Base>

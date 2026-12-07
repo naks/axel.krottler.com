@@ -17,13 +17,13 @@ Let’s start with where I get my tasks from. I get my tasks from emails, chats,
 
 When I get an email there are three different scenarios. Either I act directly and then archive it, or I use the snooze function to snooze the email to a better time, or there is a bigger task embedded in the email and then I create a to-do in my to-do app and then archive the email from the email client. My goal each day is to reach inbox zero. I do not move emails into folders since that takes a lot of time and the search functions in email clients these days are so good. Saying that I try to be clever about the titles of the email, so they are easier to search for.
 
-![](../../assets/posts/2021/03/Screenshot-2021-03-31-161913.png)
+![Outlook on the web with an empty inbox](../../assets/posts/2021/03/Screenshot-2021-03-31-161913.png)
 
 Having reached inbox zero for the day in the online version of Outlook
 
 Chats are similar but compared to email you can often act directly. Since there is no snooze function in Teams, I keep the chat shown until I’ve acted upon the to-do and then hide it when it is done. This way I know who I’ve responded to and who are waiting on a response, making sure no one falls between the cracks.
 
-![](../../assets/posts/2021/03/Screenshot-2021-03-31-162032.png)
+![Microsoft Teams with all chats hidden](../../assets/posts/2021/03/Screenshot-2021-03-31-162032.png)
 
 This is how it looks when you have hidden all your chats in Teams
 
@@ -31,7 +31,7 @@ In meetings or calls I take quick notes to not lose focus. When the conversation
 
 Finally, we get to the to-do app. When it is time, I start working on my to-dos for the day, check them off or postpone them to a later date.
 
-![](../../assets/posts/2021/03/Screenshot-2021-03-31-161847.png)
+![Microsoft To Do with two tasks left for the day](../../assets/posts/2021/03/Screenshot-2021-03-31-161847.png)
 
 Two tasks left for the day in Microsoft To Do
 

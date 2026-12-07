@@ -1,0 +1,58 @@
+---
+import Base from './Base.astro';
+import { formatDate, hrefFor, type Post } from '../lib/posts';
+import { readingTime } from '../lib/reading-time.mjs';
+import { url } from '../lib/url';
+
+interface Props { post: Post; older?: Post }
+const { post, older } = Astro.props;
+const { title, date, summary, archived, lang } = post.data;
+const minutes = readingTime(post.body ?? '');
+---
+<Base title={title} description={summary} lang={lang} current="writing">
+  <article class="post">
+    {archived && <p class="archive-note">From the archive, written in {date.getFullYear()}.</p>}
+    <p class="meta">{formatDate(date)} · {minutes} min read</p>
+    <h1>{title}</h1>
+    <div class="prose"><slot /></div>
+  </article>
+  <nav class="post-nav" aria-label="More posts">
+    {older ? (
+      <a class="plain older" href={hrefFor(older)}>
+        <span class="muted small">Older</span>
+        <span class="older-title">{older.data.title}</span>
+      </a>
+    ) : <span />}
+    <a href={archived ? url('/archive/') : url('/')}>{archived ? 'The archive' : 'All writing'}</a>
+  </nav>
+</Base>
+
+<style>
+  .post { display: flex; flex-direction: column; gap: 24px; font-size: 18px; line-height: 30px; }
+  .archive-note { margin: 0; padding: 12px 16px; background: var(--paper-raised); color: var(--muted); font-size: 14px; line-height: 20px; }
+  .meta { margin: 0; font-size: 13px; line-height: 20px; color: var(--muted); }
+  h1 { margin: 0 0 8px; font-family: var(--font-display); font-size: 48px; line-height: 54px; font-weight: 500; letter-spacing: -0.005em; }
+  .post-nav { margin-top: 64px; display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: 24px; border-top: 1px solid var(--hairline); padding-top: 24px; font-size: 15px; }
+  .older { display: flex; flex-direction: column; gap: 4px; }
+  .small { font-size: 13px; }
+  .older-title { font-family: var(--font-display); font-size: 20px; line-height: 26px; }
+  @media (max-width: 600px) { h1 { font-size: 36px; line-height: 42px; } }
+
+  .prose { display: flex; flex-direction: column; gap: 24px; }
+  .prose :global(> *) { margin: 0; }
+  .prose :global(> p:first-child) { font-size: 21px; line-height: 33px; }
+  .prose :global(h2), .prose :global(h1) { margin-top: 24px; font-family: var(--font-display); font-size: 30px; line-height: 36px; font-weight: 600; }
+  .prose :global(h3) { margin-top: 16px; font-family: var(--font-display); font-size: 22px; line-height: 30px; font-weight: 500; }
+  .prose :global(ul), .prose :global(ol) { padding-left: 22px; display: flex; flex-direction: column; gap: 8px; }
+  .prose :global(strong) { font-weight: 600; }
+  .prose :global(blockquote) { margin: 16px 0; padding: 24px 0; border-top: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline); font-family: var(--font-display); font-style: italic; font-size: 26px; line-height: 36px; }
+  .prose :global(blockquote p) { margin: 0; }
+  .prose :global(img) { display: block; margin: 8px 0; }
+  .prose :global(p:has(> img) + p) { margin-top: -16px; font-size: 14px; line-height: 20px; color: var(--muted); }
+  .prose :global(code) { font-size: 15px; background: var(--paper-raised); padding: 2px 6px; }
+  .prose :global(pre) { background: var(--paper-raised); padding: 16px; overflow-x: auto; }
+  .prose :global(pre code) { padding: 0; }
+  .prose :global(hr) { border: 0; border-top: 1px solid var(--hairline); }
+  .prose :global(table) { border-collapse: collapse; display: block; overflow-x: auto; }
+  .prose :global(th), .prose :global(td) { border-bottom: 1px solid var(--hairline); padding: 8px 12px; text-align: left; }
+</style>

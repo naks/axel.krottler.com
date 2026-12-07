@@ -24,7 +24,7 @@ Setting up the PARA folder structure
 
 I use Google Drive for all my personal files, which integrates seamlessly with tools I already rely on, like Google Calendar, Gmail, and Google Photos.
 
-![](../../assets/posts/2025/01/Screenshot-2025-01-02-at-16.22.29.png)
+![Google Drive root folder with four numbered folders: Projects, Areas, Resources and Archive](../../assets/posts/2025/01/Screenshot-2025-01-02-at-16.22.29.png)
 
 A screenshot of how the root folder of my Google Drive looks like.
 

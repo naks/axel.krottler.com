@@ -1,0 +1,32 @@
+---
+import { formatDate, hrefFor, type Post } from '../lib/posts';
+import { readingTime } from '../lib/reading-time.mjs';
+
+interface Props { posts: Post[]; compact?: boolean }
+const { posts, compact = false } = Astro.props;
+---
+<ul class:list={['list', { compact }]}>
+  {posts.map((post) => (
+    <li>
+      <a class="post-link plain" href={hrefFor(post)} lang={post.data.lang}>
+        <span class="meta">
+          {compact ? formatDate(post.data.date).replace(/ \d{4}$/, '') : `${formatDate(post.data.date)} · ${readingTime(post.body ?? '')} min read`}
+        </span>
+        <span class="title">{post.data.title}</span>
+        {!compact && post.data.summary && <span class="summary">{post.data.summary}</span>}
+      </a>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .list { list-style: none; margin: 0; padding: 0; }
+  .post-link { display: flex; flex-direction: column; gap: 8px; padding: 28px 0; border-bottom: 1px solid var(--hairline); }
+  .post-link:hover .title { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+  .meta { font-size: 13px; line-height: 20px; color: var(--muted); }
+  .title { font-family: var(--font-display); font-size: 28px; line-height: 34px; font-weight: 600; }
+  .summary { color: var(--muted); }
+  .compact .post-link { flex-direction: row-reverse; justify-content: space-between; align-items: baseline; gap: 24px; padding: 14px 0; }
+  .compact .title { font-size: 20px; line-height: 28px; font-weight: 500; }
+  .compact .meta { white-space: nowrap; }
+</style>

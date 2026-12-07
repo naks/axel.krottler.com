@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import PostList from '../components/PostList.astro';
+import { getArchived } from '../lib/posts';
+
+const posts = await getArchived();
+const years = [...new Set(posts.map((p) => p.data.date.getFullYear()))];
+---
+<Base title="Archive" description="Older posts from 2010 to 2017.">
+  <div class="archive">
+    <header class="intro">
+      <h1>Archive</h1>
+      <p class="muted">Short posts from 2010–2017, mostly in Swedish, kept as they were written.</p>
+    </header>
+    {years.map((year) => (
+      <section aria-labelledby={`y${year}`}>
+        <h2 id={`y${year}`}>{year}</h2>
+        <PostList compact posts={posts.filter((p) => p.data.date.getFullYear() === year)} />
+      </section>
+    ))}
+  </div>
+</Base>
+
+<style>
+  .archive { display: flex; flex-direction: column; gap: 56px; }
+  .intro { display: flex; flex-direction: column; gap: 12px; }
+  h1 { margin: 0; font-family: var(--font-display); font-size: 44px; line-height: 50px; font-weight: 500; }
+  .intro p { margin: 0; }
+  h2 { margin: 0 0 4px; font-family: var(--font-display); font-size: 30px; line-height: 36px; font-weight: 600; }
+</style>

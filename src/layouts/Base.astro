@@ -1,0 +1,58 @@
+---
+import '../styles/global.css';
+import { url } from '../lib/url';
+
+interface Props {
+  title?: string;
+  description?: string;
+  lang?: string;
+  current?: 'writing' | 'now' | 'about';
+}
+
+const {
+  title,
+  description = 'Axel Krottler writes about how he thinks about work, structure and getting things done.',
+  lang = 'en',
+  current,
+} = Astro.props;
+const fullTitle = title ? `${title} · Axel Krottler` : 'Axel Krottler';
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href={url('/favicon.svg')} type="image/svg+xml" />
+    <link rel="alternate" type="application/rss+xml" title="Axel Krottler" href={url('/rss.xml')} />
+    <link rel="sitemap" href={url('/sitemap-index.xml')} />
+  </head>
+  <body>
+    <div class="page">
+      <div class="column">
+        <header class="site-header">
+          <a class="site-name" href={url('/')}>Axel Krottler</a>
+          <nav aria-label="Main">
+            <a href={url('/')} aria-current={current === 'writing' ? 'page' : undefined}>Writing</a>
+            <a href={url('/now/')} aria-current={current === 'now' ? 'page' : undefined}>Now</a>
+            <a href={url('/about/')} aria-current={current === 'about' ? 'page' : undefined}>About</a>
+          </nav>
+        </header>
+        <main id="main">
+          <slot />
+        </main>
+        <footer class="site-footer">
+          <span class="muted">Axel Krottler, Stockholm · <a href={url('/archive/')}>Archive</a></span>
+          <nav aria-label="Elsewhere">
+            <a href="https://www.linkedin.com/in/krottler/">LinkedIn</a>
+            <a href="https://x.com/axelkrottler">X</a>
+            <a href="mailto:axel@krottler.com">Email</a>
+          </nav>
+        </footer>
+      </div>
+    </div>
+  </body>
+</html>

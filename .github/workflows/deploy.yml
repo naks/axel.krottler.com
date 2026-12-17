@@ -17,6 +17,9 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      # Review address: naks.se/axel.krottler.com/. Remove at cutover (see docs/design.md).
+      ASTRO_BASE: /axel.krottler.com
     steps:
       - uses: actions/checkout@v7
       - uses: withastro/action@v6

@@ -95,7 +95,8 @@ Adopting the PARA framework doesn’t have to be overwhelming. Here’s how I su
    Start by moving the bulk of your existing files into the Archive folder. To keep it tidy, create a subfolder called 2025-01-01 – Older (or adjust the date to when you’re starting this process). This way, you can easily access older files without disrupting your new organization.
 4. **Sort actively used files**  
    Go through your current or frequently accessed files and place them in the appropriate Projects, Areas, or Resources folders. Don’t overthink it—your goal is functionality, not perfection.
-5. **Maintain the system**Moving forward, make it a habit to store files in their proper locations. Regularly review and move completed items to the Archive to keep your workspace uncluttered.
+5. **Maintain the system**  
+   Moving forward, make it a habit to store files in their proper locations. Regularly review and move completed items to the Archive to keep your workspace uncluttered.
 
 ## Final thoughts
 
